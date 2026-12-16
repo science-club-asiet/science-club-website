@@ -1,3 +1,7 @@
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://scienceclub.adishankara.ac.in"
+).replace(/\/+$/, "");
+
 export type DepartmentOption = {
   code: string;
   name: string;

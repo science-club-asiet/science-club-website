@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Oswald, Inter, Playfair_Display } from "next/font/google";
+import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -21,9 +22,18 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
+const googleVerification = (
+  process.env.GOOGLE_SITE_VERIFICATION ||
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+)?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Science Club | Innovate, Discover, Create",
   description: "Official website of the Science Club. Join us for events, workshops, and cutting-edge projects.",
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
 
 import { SiteChrome } from "@/components/SiteChrome";

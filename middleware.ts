@@ -8,9 +8,9 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Run on every route except static assets and images so the auth session
-     * cookie stays fresh. Adjust if you add new public asset extensions.
+     * Run on every route except static assets, crawler endpoints, and images so
+     * the auth session cookie stays fresh. Adjust if you add new public asset extensions.
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|robots\\.txt|sitemap\\.xml|google.*\\.html|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico)$).*)",
   ],
 };
